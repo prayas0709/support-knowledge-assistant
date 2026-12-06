@@ -1,0 +1,86 @@
+{"q": "How do I start tracking an existing project folder with Git?", "doc": "getting-a-repository", "must": ["git init"], "answerable": true, "split": "dev"}
+{"q": "How do I download a copy of a repository from GitHub?", "doc": "getting-a-repository", "must": ["git clone"], "answerable": true, "split": "test"}
+{"q": "Can I clone a repo into a folder with a different name?", "doc": "getting-a-repository", "must": ["git clone https://github.com/libgit2/libgit2 mylibgit"], "answerable": true, "split": "test"}
+{"q": "What does git init create in my directory?", "doc": "getting-a-repository", "must": [".git"], "answerable": true, "split": "dev"}
+{"q": "How do I see which files have changed or are untracked?", "doc": "recording-changes", "must": ["git status"], "answerable": true, "split": "test"}
+{"q": "How do I start tracking a new file?", "doc": "recording-changes", "must": ["git add"], "answerable": true, "split": "test"}
+{"q": "How do I stop Git from tracking build files or logs?", "doc": "recording-changes", "must": [".gitignore"], "answerable": true, "split": "dev"}
+{"q": "What is the difference between git diff and git diff --staged?", "doc": "recording-changes", "must": ["--staged", "--cached"], "answerable": true, "split": "test"}
+{"q": "How do I commit my staged changes with a message?", "doc": "recording-changes", "must": ["git commit -m"], "answerable": true, "split": "test"}
+{"q": "How can I skip the staging area when committing?", "doc": "recording-changes", "must": ["git commit -a"], "answerable": true, "split": "dev"}
+{"q": "How do I remove a file from Git and from my disk?", "doc": "recording-changes", "must": ["git rm"], "answerable": true, "split": "test"}
+{"q": "How do I keep a file on disk but stop Git tracking it?", "doc": "recording-changes", "must": ["--cached"], "answerable": true, "split": "test"}
+{"q": "How do I rename a file in Git?", "doc": "recording-changes", "must": ["git mv"], "answerable": true, "split": "dev"}
+{"q": "How do I get a compact version of git status?", "doc": "recording-changes", "must": ["git status -s", "--short"], "answerable": true, "split": "test"}
+{"q": "What do the two columns in short status output mean?", "doc": "recording-changes", "must": ["left-hand column", "right-hand column", "two columns"], "answerable": true, "split": "test"}
+{"q": "How do I see what I have staged for the next commit?", "doc": "recording-changes", "must": ["git diff --staged", "git diff --cached"], "answerable": true, "split": "dev"}
+{"q": "How do I write a commit message in my editor instead of the command line?", "doc": "recording-changes", "must": ["git commit"], "answerable": true, "split": "test"}
+{"q": "How do I see the commit history?", "doc": "viewing-history", "must": ["git log"], "answerable": true, "split": "test"}
+{"q": "How do I see the changes introduced in each commit in the log?", "doc": "viewing-history", "must": ["-p", "--patch"], "answerable": true, "split": "dev"}
+{"q": "How do I see a summary of how many lines changed per commit?", "doc": "viewing-history", "must": ["--stat"], "answerable": true, "split": "test"}
+{"q": "How do I show each commit on one line?", "doc": "viewing-history", "must": ["--oneline", "format:"], "answerable": true, "split": "test"}
+{"q": "How do I draw the branch graph in the log?", "doc": "viewing-history", "must": ["--graph"], "answerable": true, "split": "dev"}
+{"q": "How can I limit git log to the last two commits?", "doc": "viewing-history", "must": ["-2", "git log -<n>"], "answerable": true, "split": "test"}
+{"q": "How do I show commits from the last two weeks?", "doc": "viewing-history", "must": ["--since"], "answerable": true, "split": "test"}
+{"q": "How do I filter the log by author?", "doc": "viewing-history", "must": ["--author"], "answerable": true, "split": "dev"}
+{"q": "How do I search commits by a string in the code changes?", "doc": "viewing-history", "must": ["-S"], "answerable": true, "split": "test"}
+{"q": "How do I only see commits that touched a certain file or directory?", "doc": "viewing-history", "must": ["git log --", "path"], "answerable": true, "split": "test"}
+{"q": "I forgot to add a file to my last commit. How do I fix it?", "doc": "undoing", "must": ["--amend"], "answerable": true, "split": "dev"}
+{"q": "How do I change my last commit message?", "doc": "undoing", "must": ["--amend"], "answerable": true, "split": "test"}
+{"q": "How do I unstage a file I added by mistake?", "doc": "undoing", "must": ["git reset HEAD", "git restore --staged"], "answerable": true, "split": "test"}
+{"q": "How do I throw away my changes to a modified file?", "doc": "undoing", "must": ["git checkout --", "git restore"], "answerable": true, "split": "dev"}
+{"q": "Is discarding changes to a file reversible?", "doc": "undoing", "must": ["dangerous", "can't", "cannot", "lose"], "answerable": true, "split": "test"}
+{"q": "How do I list my remote repositories?", "doc": "remotes", "must": ["git remote"], "answerable": true, "split": "test"}
+{"q": "How do I add a new remote?", "doc": "remotes", "must": ["git remote add"], "answerable": true, "split": "dev"}
+{"q": "What is the difference between git fetch and git pull?", "doc": "remotes", "must": ["git fetch", "git pull"], "answerable": true, "split": "test"}
+{"q": "How do I push my master branch to origin?", "doc": "remotes", "must": ["git push origin master"], "answerable": true, "split": "test"}
+{"q": "How do I see more detail about a remote?", "doc": "remotes", "must": ["git remote show"], "answerable": true, "split": "dev"}
+{"q": "How do I rename a remote?", "doc": "remotes", "must": ["git remote rename"], "answerable": true, "split": "test"}
+{"q": "How do I remove a remote?", "doc": "remotes", "must": ["git remote remove", "git remote rm"], "answerable": true, "split": "test"}
+{"q": "How do I list the tags in my repository?", "doc": "tagging", "must": ["git tag"], "answerable": true, "split": "dev"}
+{"q": "How do I create an annotated tag?", "doc": "tagging", "must": ["git tag -a"], "answerable": true, "split": "test"}
+{"q": "What is a lightweight tag?", "doc": "tagging", "must": ["lightweight"], "answerable": true, "split": "test"}
+{"q": "How do I tag an older commit?", "doc": "tagging", "must": ["git tag -a v1.2 9fceb02", "checksum"], "answerable": true, "split": "dev"}
+{"q": "Do tags get pushed automatically with git push?", "doc": "tagging", "must": ["git push origin <tagname>", "--tags", "does not transfer tags", "doesn't transfer tags"], "answerable": true, "split": "test"}
+{"q": "How do I delete a tag locally?", "doc": "tagging", "must": ["git tag -d"], "answerable": true, "split": "test"}
+{"q": "How do I check out a tag?", "doc": "tagging", "must": ["git checkout"], "answerable": true, "split": "dev"}
+{"q": "How do I create a shortcut for a Git command?", "doc": "aliases", "must": ["git config --global alias"], "answerable": true, "split": "test"}
+{"q": "How do I make 'git unstage' a command?", "doc": "aliases", "must": ["alias.unstage"], "answerable": true, "split": "test"}
+{"q": "How do I create a new branch?", "doc": "basic-branching-and-merging", "must": ["git branch", "git checkout -b"], "answerable": true, "split": "dev"}
+{"q": "How do I create a branch and switch to it in one step?", "doc": "basic-branching-and-merging", "must": ["git checkout -b", "git switch -c"], "answerable": true, "split": "test"}
+{"q": "How do I merge a branch into master?", "doc": "basic-branching-and-merging", "must": ["git merge"], "answerable": true, "split": "test"}
+{"q": "What is a fast-forward merge?", "doc": "basic-branching-and-merging", "must": ["fast-forward"], "answerable": true, "split": "dev"}
+{"q": "How do I delete a branch after merging it?", "doc": "basic-branching-and-merging", "must": ["git branch -d"], "answerable": true, "split": "test"}
+{"q": "What do I do when a merge has conflicts?", "doc": "basic-branching-and-merging", "must": ["<<<<<<<", "conflict"], "answerable": true, "split": "test"}
+{"q": "How do I see which files are unmerged after a conflict?", "doc": "basic-branching-and-merging", "must": ["git status"], "answerable": true, "split": "dev"}
+{"q": "How do I list all my branches?", "doc": "branch-management", "must": ["git branch"], "answerable": true, "split": "test"}
+{"q": "How do I see the last commit on each branch?", "doc": "branch-management", "must": ["git branch -v"], "answerable": true, "split": "test"}
+{"q": "How do I see which branches are already merged?", "doc": "branch-management", "must": ["--merged"], "answerable": true, "split": "dev"}
+{"q": "How do I force delete a branch with unmerged work?", "doc": "branch-management", "must": ["-D"], "answerable": true, "split": "test"}
+{"q": "How do I rename a branch?", "doc": "branch-management", "must": ["git branch --move", "git branch -m"], "answerable": true, "split": "test"}
+{"q": "How do I push a branch to the remote?", "doc": "remote-branches", "must": ["git push origin"], "answerable": true, "split": "dev"}
+{"q": "How do I set up a local branch to track a remote branch?", "doc": "remote-branches", "must": ["--set-upstream-to", "git checkout --track", "-u"], "answerable": true, "split": "test"}
+{"q": "How do I delete a branch on the remote server?", "doc": "remote-branches", "must": ["--delete"], "answerable": true, "split": "test"}
+{"q": "Can I see how far my branch is ahead or behind its upstream?", "doc": "remote-branches", "must": ["ahead", "behind"], "answerable": true, "split": "dev"}
+{"q": "I need to switch branches but I'm not ready to commit. What do I do?", "doc": "stashing-cleaning", "must": ["git stash"], "answerable": true, "split": "test"}
+{"q": "How do I bring back my stashed work?", "doc": "stashing-cleaning", "must": ["git stash apply", "git stash pop"], "answerable": true, "split": "test"}
+{"q": "How do I list my stashes?", "doc": "stashing-cleaning", "must": ["git stash list"], "answerable": true, "split": "dev"}
+{"q": "How do I stash untracked files too?", "doc": "stashing-cleaning", "must": ["--include-untracked", "-u"], "answerable": true, "split": "test"}
+{"q": "How do I turn a stash into a new branch?", "doc": "stashing-cleaning", "must": ["git stash branch"], "answerable": true, "split": "test"}
+{"q": "How do I delete untracked files from my working directory?", "doc": "stashing-cleaning", "must": ["git clean"], "answerable": true, "split": "dev"}
+{"q": "How do I rebase my branch interactively and squash commits?", "doc": null, "must": [], "answerable": false, "split": "dev"}
+{"q": "How do I set up GitHub Actions to run tests on push?", "doc": null, "must": [], "answerable": false, "split": "test"}
+{"q": "What does GitHub Copilot cost per month?", "doc": null, "must": [], "answerable": false, "split": "test"}
+{"q": "How do I reset my GitHub password?", "doc": null, "must": [], "answerable": false, "split": "dev"}
+{"q": "How do I use git bisect to find a bad commit?", "doc": null, "must": [], "answerable": false, "split": "test"}
+{"q": "How do I add a submodule to my project?", "doc": null, "must": [], "answerable": false, "split": "test"}
+{"q": "How do I sign my commits with GPG?", "doc": null, "must": [], "answerable": false, "split": "dev"}
+{"q": "What is the best pizza topping?", "doc": null, "must": [], "answerable": false, "split": "test"}
+{"q": "How do I install Docker on Ubuntu?", "doc": null, "must": [], "answerable": false, "split": "test"}
+{"q": "How do I configure SSH keys for GitHub?", "doc": null, "must": [], "answerable": false, "split": "dev"}
+{"q": "How do I cherry-pick a commit from another branch?", "doc": null, "must": [], "answerable": false, "split": "test"}
+{"q": "How do I recover a deleted commit using reflog?", "doc": null, "must": [], "answerable": false, "split": "test"}
+{"q": "How do I write a Python decorator?", "doc": null, "must": [], "answerable": false, "split": "dev"}
+{"q": "How do I set up a Git server with gitolite?", "doc": null, "must": [], "answerable": false, "split": "test"}
+{"q": "Can you recommend a good IDE for JavaScript?", "doc": null, "must": [], "answerable": false, "split": "test"}
+{"q": "How do I create a pull request on GitLab?", "doc": null, "must": [], "answerable": false, "split": "dev"}

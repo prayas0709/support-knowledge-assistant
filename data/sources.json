@@ -1,0 +1,13 @@
+{
+ "getting-a-repository": ["Getting a Git Repository", "02-git-basics/sections/getting-a-repository.asc"],
+ "recording-changes": ["Recording Changes", "02-git-basics/sections/recording-changes.asc"],
+ "viewing-history": ["Viewing the Commit History", "02-git-basics/sections/viewing-history.asc"],
+ "undoing": ["Undoing Things", "02-git-basics/sections/undoing.asc"],
+ "remotes": ["Working with Remotes", "02-git-basics/sections/remotes.asc"],
+ "tagging": ["Tagging", "02-git-basics/sections/tagging.asc"],
+ "aliases": ["Git Aliases", "02-git-basics/sections/aliases.asc"],
+ "basic-branching-and-merging": ["Basic Branching and Merging", "03-git-branching/sections/basic-branching-and-merging.asc"],
+ "branch-management": ["Branch Management", "03-git-branching/sections/branch-management.asc"],
+ "remote-branches": ["Remote Branches", "03-git-branching/sections/remote-branches.asc"],
+ "stashing-cleaning": ["Stashing and Cleaning", "07-git-tools/sections/stashing-cleaning.asc"]
+}

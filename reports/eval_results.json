@@ -1,0 +1,464 @@
+{
+  "tau_chosen_on_dev": 0.6,
+  "test": {
+    "n": 56,
+    "n_answerable": 46,
+    "n_unanswerable": 10,
+    "tau": 0.6,
+    "retrieval_hit@1": 0.8478260869565217,
+    "retrieval_hit@3": 0.9782608695652174,
+    "answer_accuracy": 0.6739130434782609,
+    "false_refusal_rate": 0.10869565217391304,
+    "refusal_recall": 0.9,
+    "wrong_answer_rate": 0.21739130434782608,
+    "overall_decision_accuracy": 0.7142857142857143
+  },
+  "dev": {
+    "n": 30,
+    "n_answerable": 24,
+    "n_unanswerable": 6,
+    "tau": 0.6,
+    "retrieval_hit@1": 0.875,
+    "retrieval_hit@3": 0.9583333333333334,
+    "answer_accuracy": 0.7916666666666666,
+    "false_refusal_rate": 0.041666666666666664,
+    "refusal_recall": 0.6666666666666666,
+    "wrong_answer_rate": 0.16666666666666666,
+    "overall_decision_accuracy": 0.7666666666666667
+  },
+  "all": {
+    "n": 86,
+    "n_answerable": 70,
+    "n_unanswerable": 16,
+    "tau": 0.6,
+    "retrieval_hit@1": 0.8571428571428571,
+    "retrieval_hit@3": 0.9714285714285714,
+    "answer_accuracy": 0.7142857142857143,
+    "false_refusal_rate": 0.08571428571428572,
+    "refusal_recall": 0.8125,
+    "wrong_answer_rate": 0.2,
+    "overall_decision_accuracy": 0.7325581395348837
+  },
+  "sweep": [
+    {
+      "tau": 0.3,
+      "dev_decision_accuracy": 0.633
+    },
+    {
+      "tau": 0.35,
+      "dev_decision_accuracy": 0.667
+    },
+    {
+      "tau": 0.4,
+      "dev_decision_accuracy": 0.667
+    },
+    {
+      "tau": 0.45,
+      "dev_decision_accuracy": 0.733
+    },
+    {
+      "tau": 0.5,
+      "dev_decision_accuracy": 0.733
+    },
+    {
+      "tau": 0.55,
+      "dev_decision_accuracy": 0.767
+    },
+    {
+      "tau": 0.6,
+      "dev_decision_accuracy": 0.767
+    },
+    {
+      "tau": 0.65,
+      "dev_decision_accuracy": 0.767
+    },
+    {
+      "tau": 0.7,
+      "dev_decision_accuracy": 0.733
+    },
+    {
+      "tau": 0.75,
+      "dev_decision_accuracy": 0.733
+    },
+    {
+      "tau": 0.8,
+      "dev_decision_accuracy": 0.7
+    },
+    {
+      "tau": 0.85,
+      "dev_decision_accuracy": 0.633
+    },
+    {
+      "tau": 0.9,
+      "dev_decision_accuracy": 0.633
+    },
+    {
+      "tau": 0.95,
+      "dev_decision_accuracy": 0.633
+    }
+  ],
+  "failures": [
+    {
+      "q": "How do I start tracking an existing project folder with Git?",
+      "expected_doc": "getting-a-repository",
+      "got": [
+        "getting-a-repository"
+      ],
+      "conf": 0.665,
+      "answerable": true,
+      "split": "dev",
+      "why": {
+        "answered": true,
+        "correct": false,
+        "fact": false,
+        "cited": true
+      }
+    },
+    {
+      "q": "What does git init create in my directory?",
+      "expected_doc": "getting-a-repository",
+      "got": [
+        "recording-changes"
+      ],
+      "conf": 0.705,
+      "answerable": true,
+      "split": "dev",
+      "why": {
+        "answered": true,
+        "correct": false,
+        "fact": false,
+        "cited": false
+      }
+    },
+    {
+      "q": "How do I see which files have changed or are untracked?",
+      "expected_doc": "recording-changes",
+      "got": [
+        "recording-changes"
+      ],
+      "conf": 1.0,
+      "answerable": true,
+      "split": "test",
+      "why": {
+        "answered": true,
+        "correct": false,
+        "fact": false,
+        "cited": true
+      }
+    },
+    {
+      "q": "How do I commit my staged changes with a message?",
+      "expected_doc": "recording-changes",
+      "got": [
+        "basic-branching-and-merging"
+      ],
+      "conf": 1.0,
+      "answerable": true,
+      "split": "test",
+      "why": {
+        "answered": true,
+        "correct": false,
+        "fact": false,
+        "cited": false
+      }
+    },
+    {
+      "q": "How do I remove a file from Git and from my disk?",
+      "expected_doc": "recording-changes",
+      "got": [
+        "recording-changes"
+      ],
+      "conf": 0.404,
+      "answerable": true,
+      "split": "test",
+      "why": {
+        "answered": false,
+        "correct": false,
+        "fact": true,
+        "cited": true
+      }
+    },
+    {
+      "q": "How do I keep a file on disk but stop Git tracking it?",
+      "expected_doc": "recording-changes",
+      "got": [
+        "recording-changes"
+      ],
+      "conf": 0.791,
+      "answerable": true,
+      "split": "test",
+      "why": {
+        "answered": true,
+        "correct": false,
+        "fact": false,
+        "cited": true
+      }
+    },
+    {
+      "q": "How do I show each commit on one line?",
+      "expected_doc": "viewing-history",
+      "got": [
+        "viewing-history"
+      ],
+      "conf": 0.843,
+      "answerable": true,
+      "split": "test",
+      "why": {
+        "answered": true,
+        "correct": false,
+        "fact": false,
+        "cited": true
+      }
+    },
+    {
+      "q": "How do I filter the log by author?",
+      "expected_doc": "viewing-history",
+      "got": [
+        "viewing-history"
+      ],
+      "conf": 1.0,
+      "answerable": true,
+      "split": "dev",
+      "why": {
+        "answered": true,
+        "correct": false,
+        "fact": false,
+        "cited": true
+      }
+    },
+    {
+      "q": "How do I only see commits that touched a certain file or directory?",
+      "expected_doc": "viewing-history",
+      "got": [
+        "undoing"
+      ],
+      "conf": 0.686,
+      "answerable": true,
+      "split": "test",
+      "why": {
+        "answered": true,
+        "correct": false,
+        "fact": false,
+        "cited": false
+      }
+    },
+    {
+      "q": "How do I throw away my changes to a modified file?",
+      "expected_doc": "undoing",
+      "got": [
+        "stashing-cleaning"
+      ],
+      "conf": 0.592,
+      "answerable": true,
+      "split": "dev",
+      "why": {
+        "answered": false,
+        "correct": false,
+        "fact": true,
+        "cited": false
+      }
+    },
+    {
+      "q": "Is discarding changes to a file reversible?",
+      "expected_doc": "undoing",
+      "got": [
+        "undoing"
+      ],
+      "conf": 0.495,
+      "answerable": true,
+      "split": "test",
+      "why": {
+        "answered": false,
+        "correct": false,
+        "fact": false,
+        "cited": true
+      }
+    },
+    {
+      "q": "How do I list my remote repositories?",
+      "expected_doc": "remotes",
+      "got": [
+        "remote-branches"
+      ],
+      "conf": 1.0,
+      "answerable": true,
+      "split": "test",
+      "why": {
+        "answered": true,
+        "correct": false,
+        "fact": true,
+        "cited": false
+      }
+    },
+    {
+      "q": "What is the difference between git fetch and git pull?",
+      "expected_doc": "remotes",
+      "got": [
+        "remote-branches"
+      ],
+      "conf": 1.0,
+      "answerable": true,
+      "split": "test",
+      "why": {
+        "answered": true,
+        "correct": false,
+        "fact": true,
+        "cited": false
+      }
+    },
+    {
+      "q": "How do I delete a tag locally?",
+      "expected_doc": "tagging",
+      "got": [
+        "tagging"
+      ],
+      "conf": 0.585,
+      "answerable": true,
+      "split": "test",
+      "why": {
+        "answered": false,
+        "correct": false,
+        "fact": true,
+        "cited": true
+      }
+    },
+    {
+      "q": "How do I create a new branch?",
+      "expected_doc": "basic-branching-and-merging",
+      "got": [
+        "tagging"
+      ],
+      "conf": 1.0,
+      "answerable": true,
+      "split": "dev",
+      "why": {
+        "answered": true,
+        "correct": false,
+        "fact": false,
+        "cited": false
+      }
+    },
+    {
+      "q": "How do I create a branch and switch to it in one step?",
+      "expected_doc": "basic-branching-and-merging",
+      "got": [
+        "tagging"
+      ],
+      "conf": 0.774,
+      "answerable": true,
+      "split": "test",
+      "why": {
+        "answered": true,
+        "correct": false,
+        "fact": true,
+        "cited": false
+      }
+    },
+    {
+      "q": "How do I delete a branch after merging it?",
+      "expected_doc": "basic-branching-and-merging",
+      "got": [
+        "branch-management"
+      ],
+      "conf": 0.717,
+      "answerable": true,
+      "split": "test",
+      "why": {
+        "answered": true,
+        "correct": false,
+        "fact": true,
+        "cited": false
+      }
+    },
+    {
+      "q": "I need to switch branches but I'm not ready to commit. What do I do?",
+      "expected_doc": "stashing-cleaning",
+      "got": [
+        "basic-branching-and-merging"
+      ],
+      "conf": 1.0,
+      "answerable": true,
+      "split": "test",
+      "why": {
+        "answered": true,
+        "correct": false,
+        "fact": false,
+        "cited": false
+      }
+    },
+    {
+      "q": "How do I bring back my stashed work?",
+      "expected_doc": "stashing-cleaning",
+      "got": [
+        "stashing-cleaning"
+      ],
+      "conf": 0.531,
+      "answerable": true,
+      "split": "test",
+      "why": {
+        "answered": false,
+        "correct": false,
+        "fact": true,
+        "cited": true
+      }
+    },
+    {
+      "q": "How do I turn a stash into a new branch?",
+      "expected_doc": "stashing-cleaning",
+      "got": [
+        "stashing-cleaning"
+      ],
+      "conf": 0.501,
+      "answerable": true,
+      "split": "test",
+      "why": {
+        "answered": false,
+        "correct": false,
+        "fact": true,
+        "cited": true
+      }
+    },
+    {
+      "q": "How do I sign my commits with GPG?",
+      "expected_doc": null,
+      "got": [
+        "tagging"
+      ],
+      "conf": 1.0,
+      "answerable": false,
+      "split": "dev",
+      "why": {
+        "answered": true,
+        "correct": false
+      }
+    },
+    {
+      "q": "How do I recover a deleted commit using reflog?",
+      "expected_doc": null,
+      "got": [
+        "undoing"
+      ],
+      "conf": 0.636,
+      "answerable": false,
+      "split": "test",
+      "why": {
+        "answered": true,
+        "correct": false
+      }
+    },
+    {
+      "q": "How do I create a pull request on GitLab?",
+      "expected_doc": null,
+      "got": [
+        "tagging"
+      ],
+      "conf": 0.636,
+      "answerable": false,
+      "split": "dev",
+      "why": {
+        "answered": true,
+        "correct": false
+      }
+    }
+  ]
+}

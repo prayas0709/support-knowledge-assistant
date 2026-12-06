@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support Knowledge Assistant</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%237c5cff%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">&#9906;</span>
+    <div><h1>Support Knowledge Assistant</h1>
+    <p>Cited answers from the Pro Git docs. If it doesn't know, it says so and asks a human.</p></div></div>
+  <nav>
+    <button class="tab active" data-tab="ask">Ask</button>
+    <button class="tab" data-tab="review">Review queue <span id="pending-badge" class="badge hidden">0</span></button>
+    <button class="tab" data-tab="quality">Quality</button>
+    <button class="tab" data-tab="sources">Sources</button>
+  </nav>
+</header>
+
+<main>
+<section id="ask" class="panel active">
+  <div id="chat" aria-live="polite">
+    <div class="welcome">
+      <h2>Ask a Git question</h2>
+      <p>Every answer shows where it came from and how confident the assistant is. Try one:</p>
+      <div id="chips"></div>
+    </div>
+  </div>
+  <form id="ask-form" autocomplete="off">
+    <input id="q" type="text" placeholder="e.g. How do I undo my last commit?" maxlength="500" aria-label="Your question" required minlength="3">
+    <button type="submit" id="send">Ask</button>
+  </form>
+</section>
+
+<section id="review" class="panel">
+  <div class="panel-head"><h2>Needs a human</h2>
+    <p>Refused questions, low-confidence answers and thumbs-down answers land here. Approve, correct or reject. Corrected answers are served the next time the same question is asked.</p></div>
+  <div id="review-list"></div>
+  <details><summary>Resolved items</summary><div id="resolved-list"></div></details>
+</section>
+
+<section id="quality" class="panel">
+  <div class="panel-head"><h2>How good is it, really?</h2>
+    <p id="quality-intro"></p></div>
+  <div id="kpis" class="kpis"></div>
+  <h3>Live usage</h3><div id="usage" class="kpis small"></div>
+  <h3>Failures on the eval set</h3><ul id="failures" class="failures"></ul>
+</section>
+
+<section id="sources" class="panel">
+  <div class="panel-head"><h2>What it knows</h2><p>Chapters of the Pro Git book (CC BY-NC-SA 3.0). Nothing else.</p></div>
+  <div id="source-list" class="cards"></div>
+</section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

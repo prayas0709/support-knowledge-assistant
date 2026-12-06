@@ -1,0 +1,88 @@
+"""Run the eval set and write reports/eval_report.md + reports/eval_results.json.
+
+Scores per question: retrieval (right document in top 1 / top 3), answer (answered AND contains the
+expected fact AND cites the right document) and refusal (out-of-scope questions must be refused).
+The refusal threshold is tuned on the 'dev' split only; the headline numbers come from 'test'.
+"""
+import json, sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from kbassist.assistant import Assistant
+
+def load(): return [json.loads(l) for l in (ROOT / "evals/eval_set.jsonl").read_text().splitlines() if l.strip()]
+
+def probe(a, rows):
+    out = []
+    for r in rows:
+        hits = a.retrieve(r["q"], 3)
+        conf = a.confidence(r["q"], hits)
+        text = a.generate(r["q"], hits) if hits else ""
+        out.append({**r, "conf": conf, "top_docs": [h[1].doc for h in hits], "answer": text,
+                    "top_section": hits[0][1].section if hits else None})
+    return out
+
+def judge(p, tau):
+    answered = bool(p["top_docs"]) and p["conf"] >= tau
+    if not p["answerable"]:
+        return {"answered": answered, "correct": not answered}
+    fact = any(m.lower() in p["answer"].lower() for m in p["must"])
+    cited = bool(p["top_docs"]) and p["top_docs"][0] == p["doc"]
+    return {"answered": answered, "correct": answered and fact and cited, "fact": fact, "cited": cited}
+
+def metrics(ps, tau):
+    ans = [p for p in ps if p["answerable"]]; una = [p for p in ps if not p["answerable"]]
+    j = {id(p): judge(p, tau) for p in ps}
+    m = {
+        "n": len(ps), "n_answerable": len(ans), "n_unanswerable": len(una), "tau": tau,
+        "retrieval_hit@1": sum(p["top_docs"][:1] == [p["doc"]] for p in ans) / len(ans),
+        "retrieval_hit@3": sum(p["doc"] in p["top_docs"] for p in ans) / len(ans),
+        "answer_accuracy": sum(j[id(p)]["correct"] for p in ans) / len(ans),
+        "false_refusal_rate": sum(not j[id(p)]["answered"] for p in ans) / len(ans),
+        "refusal_recall": sum(not j[id(p)]["answered"] for p in una) / len(una),
+        "wrong_answer_rate": sum(j[id(p)]["answered"] and not j[id(p)]["correct"] for p in ans) / len(ans),
+        "overall_decision_accuracy": sum(j[id(p)]["correct"] for p in ps) / len(ps),
+    }
+    return m, j
+
+def main():
+    a = Assistant()
+    ps = probe(a, load())
+    dev = [p for p in ps if p["split"] == "dev"]; test = [p for p in ps if p["split"] == "test"]
+    sweep = []
+    for t in [x / 100 for x in range(30, 96, 5)]:
+        d, _ = metrics(dev, t); sweep.append({"tau": t, "dev_decision_accuracy": round(d["overall_decision_accuracy"], 3)})
+    best = max(s["dev_decision_accuracy"] for s in sweep)
+    tied = [s["tau"] for s in sweep if s["dev_decision_accuracy"] == best]
+    tau = tied[len(tied) // 2]
+    mt, jt = metrics(test, tau); md, _ = metrics(dev, tau); ma, ja = metrics(ps, tau)
+    fails = [{"q": p["q"], "expected_doc": p["doc"], "got": p["top_docs"][:1], "conf": p["conf"],
+              "answerable": p["answerable"], "split": p["split"], "why": judge(p, tau)}
+             for p in ps if not judge(p, tau)["correct"]]
+    res = {"tau_chosen_on_dev": tau, "test": mt, "dev": md, "all": ma, "sweep": sweep, "failures": fails}
+    (ROOT / "reports").mkdir(exist_ok=True)
+    (ROOT / "reports/eval_results.json").write_text(json.dumps(res, indent=2))
+    pct = lambda x: f"{x * 100:.1f}%"
+    L = ["# Eval report", "",
+         f"{ma['n']} questions: {ma['n_answerable']} answerable, {ma['n_unanswerable']} out of scope (should be refused). "
+         f"Refusal threshold {tau} was tuned on the dev split only, so the test column is not graded on its own tuning data.", "",
+         "| Metric | Test | Dev | All |", "|---|---|---|---|"]
+    for k, label in [("retrieval_hit@1", "Right document ranked 1st"), ("retrieval_hit@3", "Right document in top 3"),
+                     ("answer_accuracy", "Answer correct (fact present + right citation)"),
+                     ("false_refusal_rate", "False refusals (answerable but refused)"),
+                     ("wrong_answer_rate", "Wrong answers (answered, but wrong)"),
+                     ("refusal_recall", "Out-of-scope refused"),
+                     ("overall_decision_accuracy", "Overall decision accuracy")]:
+        L.append(f"| {label} | {pct(mt[k])} | {pct(md[k])} | {pct(ma[k])} |")
+    L += ["", "## Threshold sweep (dev split)", "", "| tau | dev decision accuracy |", "|---|---|"]
+    L += [f"| {s['tau']:.2f} | {pct(s['dev_decision_accuracy'])} |" for s in sweep]
+    L += ["", f"## Failures ({len(fails)})", ""]
+    for f in fails:
+        kind = "should refuse, answered" if not f["answerable"] else ("refused" if not f["why"]["answered"] else "answered wrongly")
+        L.append(f"- [{f['split']}] {f['q']} ({kind}; conf {f['conf']}, expected {f['expected_doc']}, got {f['got']})")
+    L += ["", "Generated by `python evals/run_evals.py`. Answer check is a case-insensitive substring match on the expected fact, "
+          "which is strict on wording and cannot judge a correct answer phrased differently."]
+    (ROOT / "reports/eval_report.md").write_text("\n".join(L) + "\n")
+    print("\n".join(L[:20])); print("failures:", len(fails)); return res
+
+if __name__ == "__main__": main()
