@@ -1,5 +1,7 @@
 # Support Knowledge Assistant, with evals
 
+**Live demo:** https://support-knowledge-assistant-ufnk.onrender.com - seeded demo data, no login. Hosted on the Render free tier, so the first click after idle can take up to a minute to wake.
+
 A support assistant that answers repeat questions **with citations**, **refuses when the docs don't cover the question**, sends the hard cases to a **human review queue**, and **measures its own quality** on an 86-question eval set.
 
 Portfolio project built on synthetic scenario data: the "client" is fictional, the knowledge base is a public docs set (chapters of [Pro Git](https://github.com/progit/progit2), CC BY-NC-SA 3.0). It is not client work.
